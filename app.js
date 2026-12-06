@@ -6,6 +6,14 @@
 
   const crewById = Object.fromEntries(DSBG.crews.map((crew) => [crew.id, crew]));
   const genreById = Object.fromEntries(DSBG.genres.map((genre) => [genre.id, genre]));
+  const LANES = [
+    { id: "street", label: "STREET:" },
+    { id: "choreo", label: "CHOREO:" }
+  ];
+
+  function crewsIn(division) {
+    return DSBG.crews.filter((crew) => crew.division === division);
+  }
   const dancerById = {};
   DSBG.crews.forEach((crew) => {
     crew.dancers.forEach((dancer) => {
@@ -107,7 +115,16 @@
   }
 
   function profileLine(crew, genre) {
-    return `[지원 크루: ${crew.name} / 주력 장르: ${genre.name}]`;
+    return [
+      "# PC 프로필 (혹은 이름)",
+      "## 소속 크루",
+      `- ${crew.name}`,
+      "- 소속된 계기 (포함하면 좋아요!)",
+      "",
+      "## 주력 장르",
+      `- ${genre.name}(${genre.ko})`,
+      "- 어떤 수상을 했는지, 혹은 어떤 부분에서 특히 자신이 있는지"
+    ].join("\n");
   }
 
   function relationCopy(genre) {
@@ -123,9 +140,7 @@
   /* ---------- render ---------- */
 
   function renderIndex() {
-    const dancers = DSBG.crews.reduce((n, crew) => n + crew.dancers.length, 0);
-    const nations = new Set(DSBG.crews.map((crew) => crew.nation)).size;
-    const names = DSBG.crews.flatMap((crew) =>
+    const names = LANES.flatMap((lane) => crewsIn(lane.id)).flatMap((crew) =>
       crew.dancers.map((dancer) => ({ name: dancer.name, crew: crew.name, color: crew.color }))
     );
     const group = names.map((item) =>
@@ -135,46 +150,50 @@
     document.getElementById("page-index").innerHTML = `
       <div class="page-in">
         <header class="page-head">
-          <p class="rundown">INDEX // SELECT A CHANNEL</p>
+          <p class="rundown">INDEX: SELECT A CHANNEL</p>
           <img class="hero-logo" src="./assets/logo/DSBG_main_logo.png" alt="DSBG Dance Summit Battleground" width="1610" height="596" draggable="false">
-          <p class="tagline" lang="en">SHUT UP AND DANCE.</p>
+          <p class="tagline" lang="en">SHUT UP AND DANCE!</p>
           <p class="tagline-ko">글로벌 여성 스트릿 댄스 서바이벌</p>
         </header>
         <div class="stats">
-          <div><strong>${pad(nations)}</strong><span>NATIONS</span></div>
-          <div><strong>${pad(dancers)}</strong><span>DANCERS</span></div>
-          <div><strong>01</strong><span>CROWN</span></div>
+          <div><strong>06 AND MORE</strong><span>NATIONS:</span></div>
+          <div><strong>39+1</strong><span>DANCERS:</span></div>
+          <div><strong>ONLY ONE</strong><span>CROWN:</span></div>
         </div>
         <div class="bento">
           <button type="button" class="program wide" data-page="dossier">
-            <span class="bands">${DSBG.crews.map((crew) => `<i style="background:${crew.color}"></i>`).join("")}</span>
+            <span class="bands">${LANES.flatMap((lane) => crewsIn(lane.id)).map((crew) => `<i style="background:${crew.color}"></i>`).join("")}</span>
             <span class="no">02</span>
-            <h3>CREW DOSSIER</h3>
-            <p>6개 크루, 12명의 공식 스펙. 이름, 신체, 포지션, 장르, 경력.</p>
-            <div class="mini-logos">${DSBG.crews.map((crew) => `<img class="logo" src="${crew.logo}" alt="">`).join("")}</div>
+            <h3>CREW INFO</h3>
+            <p>6개 크루 멤버들의 공식적인 경력을 확인</p>
+            <div class="mini-logos">${LANES.flatMap((lane) => crewsIn(lane.id)).map((crew) => `<img class="logo" src="${crew.logo}" alt="">`).join("")}</div>
             <span class="go">OPEN CHANNEL</span>
           </button>
           <button type="button" class="program" data-page="guide">
             <span class="no">03</span>
             <h3>STREET DANCE 101</h3>
-            <p>처음 보는 사람을 위한 9개 장르 화면 가이드.</p>
+            <p>아직 장르에 미숙한 사람들을 위한 가이드</p>
             <span class="go">OPEN CHANNEL</span>
           </button>
           <button type="button" class="program" data-page="beat">
             <span class="no">04</span>
             <h3>FIND YOUR BEAT</h3>
-            <p>비트를 고르고, 크랙 첫 턴에 붙일 문장을 복사한다.</p>
+            <p>원하는 비트를 누르면 크랙 유저 프로필에 붙일 문장이 완성</p>
             <span class="go">OPEN CHANNEL</span>
           </button>
         </div>
-        <p class="rail-label">CAST // TAP A CREW</p>
-        <div class="rail">
-          ${DSBG.crews.map((crew) => `
-            <button type="button" data-open-crew="${crew.id}" style="${accentStyle(crew.color)}">
-              <img class="logo" src="${crew.logo}" alt="">
-              <span>${esc(crew.name)}</span>
-            </button>`).join("")}
-        </div>
+        <p class="rail-label">CAST: TAP A CREW</p>
+        ${LANES.map((lane) => `
+          <div class="lane">
+            <p class="lane-label">${lane.label}</p>
+            <div class="rail rail-${lane.id}">
+              ${crewsIn(lane.id).map((crew) => `
+                <button type="button" data-open-crew="${crew.id}" style="${accentStyle(crew.color)}">
+                  <img class="logo" src="${crew.logo}" alt="">
+                  <span>${esc(crew.name)}</span>
+                </button>`).join("")}
+            </div>
+          </div>`).join("")}
         <p class="hint" id="swipe-hint">SWIPE · 채널은 좌우로 밀거나 하단 덱으로 이동</p>
         <div class="ticker" aria-hidden="true">
           <div class="ticker-track">
@@ -188,13 +207,13 @@
   function dancerCard(dancer, crew, eager) {
     const core = dancer.position !== "LEADER";
     return `
-      <article class="dancer" data-dancer="${dancer.id}" style="${accentStyle(crew.color)}">
-        <button type="button" class="stage" data-dancer="${dancer.id}" aria-label="${esc(dancer.name)} 화보 열기">
+      <article class="dancer" style="${accentStyle(crew.color)}">
+        <button type="button" class="stage" data-zoom="hero" data-dancer="${dancer.id}" aria-label="${esc(dancer.name)} 히어로 크게 보기">
           <img class="person" src="${dancer.hero}" alt="${esc(dancer.name)} 히어로 컷" draggable="false" decoding="async" loading="${eager ? "eager" : "lazy"}">
           <span class="stamp${core ? " core" : ""}">${esc(dancer.position)}</span>
           <span class="stage-tag">STAGE CUT</span>
         </button>
-        <div class="dossier-body">
+        <div class="info-body">
           <div class="who">
             <div>
               <h3 lang="en">${esc(dancer.name)}</h3>
@@ -208,10 +227,14 @@
             <div class="wide"><dt>GENRE</dt><dd>${esc(dancer.genres.join(" · "))}</dd></div>
           </dl>
           <p class="style-line"><span>STYLE</span>${esc(dancer.style)}</p>
-          <ol class="career">
-            ${dancer.career.map((item, index) => `<li><span>${pad(index + 1)}</span><p>${esc(item)}</p></li>`).join("")}
-          </ol>
-          <button type="button" class="editorial" data-dancer="${dancer.id}">[PROFILE EDITORIAL]</button>
+          <div class="info-foot">
+            <ol class="career">
+              ${dancer.career.map((item, index) => `<li><span>${pad(index + 1)}</span><p>${esc(item)}</p></li>`).join("")}
+            </ol>
+            <button type="button" class="portrait" data-zoom="profile" data-dancer="${dancer.id}" aria-label="${esc(dancer.name)} 화보 크게 보기">
+              <img class="person" src="${dancer.profile}" alt="" draggable="false" decoding="async" loading="lazy">
+            </button>
+          </div>
         </div>
       </article>`;
   }
@@ -220,21 +243,27 @@
     document.getElementById("page-dossier").innerHTML = `
       <div class="page-in">
         <header class="page-head">
-          <p class="rundown">02 // CREW DOSSIER</p>
-          <h2 lang="en">CREW DOSSIER</h2>
-          <p class="lede">이름, 나이, 키, 포지션, 주력 장르, 스타일, 수상과 코레오 경력. 공식 스펙만 공개한다.</p>
+          <p class="rundown">02: CREW INFO</p>
+          <h2 lang="en">CREW INFO</h2>
+          <p class="lede">공식 스펙만 공개됩니다. 자세한 정보는 본방 사수!</p>
         </header>
-        <div class="crew-tabs h-scroll" role="tablist" aria-label="크루">
-          ${DSBG.crews.map((crew) => {
-            const on = crew.id === state.crew;
-            return `
-              <button type="button" class="crew-tab${on ? " is-on" : ""}" id="tab-${crew.id}" role="tab" data-crew-tab="${crew.id}" aria-controls="panel-${crew.id}" aria-selected="${on ? "true" : "false"}" tabindex="${on ? "0" : "-1"}" aria-label="${esc(crew.name)}">
-                <i class="swatch" style="--swatch:${crew.color}"></i>
-                <img class="logo" src="${crew.logo}" alt="">
-                <b class="tab-name">${esc(crew.name)}</b>
-                <span>${esc(crew.nation)}</span>
-              </button>`;
-          }).join("")}
+        <div class="crew-board">
+          ${LANES.map((lane) => `
+            <div class="crew-lane">
+              <p class="lane-label">${lane.label}</p>
+              <div class="crew-tabs h-scroll" role="tablist" aria-label="${lane.label}">
+                ${crewsIn(lane.id).map((crew) => {
+                  const on = crew.id === state.crew;
+                  return `
+                    <button type="button" class="crew-tab${on ? " is-on" : ""}" id="tab-${crew.id}" role="tab" data-crew-tab="${crew.id}" aria-controls="panel-${crew.id}" aria-selected="${on ? "true" : "false"}" tabindex="${on ? "0" : "-1"}" aria-label="${esc(crew.name)}">
+                      <i class="swatch" style="--swatch:${crew.color}"></i>
+                      <img class="logo" src="${crew.logo}" alt="">
+                      <b class="tab-name">${esc(crew.name)}</b>
+                      <span>${esc(crew.nation)}</span>
+                    </button>`;
+                }).join("")}
+              </div>
+            </div>`).join("")}
         </div>
         ${DSBG.crews.map((crew) => {
           const on = crew.id === state.crew;
@@ -275,12 +304,11 @@
     return `
       <div class="screen">${screenHTML(genre)}</div>
       <div class="genre-copy">
-        <p>${esc(genre.lines[0])}</p>
-        <p>${esc(genre.lines[1])}</p>
+        <p>${esc(genre.blurb)}</p>
       </div>
       <div class="watch">
-        <span>감상 포인트</span>
-        <p>${esc(genre.watch)}</p>
+        <span>KILLING POINT</span>
+        <p>${esc(genre.killing)}</p>
       </div>
       <p class="rel-label">${esc(relationCopy(genre))}</p>
       <div class="badge-row">
@@ -300,9 +328,9 @@
     document.getElementById("page-guide").innerHTML = `
       <div class="page-in">
         <header class="page-head">
-          <p class="rundown">03 // STREET DANCE 101</p>
+          <p class="rundown">03: STREET DANCE 101</p>
           <h2 lang="en">STREET DANCE 101</h2>
-          <p class="lede">스트릿 댄스가 처음인 사람을 위한 9개 장르 화면. 장르를 고르면 가이드 영상이 열린다.</p>
+          <p class="lede">아직 장르에 미숙한 사람들을 위한 가이드</p>
         </header>
         <div class="guide-layout">
           <div class="genre-nav" id="genre-nav" role="tablist" aria-label="장르">
@@ -329,9 +357,10 @@
     document.getElementById("page-beat").innerHTML = `
       <div class="page-in">
         <header class="page-head">
-          <p class="rundown">04 // FIND YOUR BEAT</p>
+          <p class="rundown">04: FIND YOUR BEAT</p>
           <h2 lang="en">FIND YOUR BEAT</h2>
-          <p class="lede">한 번에 하나의 비트만 나온다. 고른 장르로 참가 문장을 만들어 크랙 첫 턴에 붙인다.</p>
+          <p class="lede">각각의 비트를 집중해서 들어보고, 마음에 드는 장르를 골라 봅시다.</p>
+          <p class="lede">꼭 장르에 맞는 크루로 들어가지 않아도 좋습니다! 장르를 정했다면 크랙 유저 프로필에 넣어주세요.</p>
         </header>
         <div class="transport">
           <span class="transport-kicker">ON AIR</span>
@@ -355,7 +384,7 @@
               <input class="seek" type="range" min="0" max="1000" value="0" aria-label="${esc(genre.name)} 재생 위치">
               <div class="time">0:00 / –:––</div>
               <p class="signal">NO SIGNAL</p>
-              <button type="button" class="join btn-ko" data-join="${genre.id}">[ 이 비트로 참가하기 ]</button>
+              <button type="button" class="join btn-ko" data-join="${genre.id}">[ 이 비트에 춤추고 싶어요! ]</button>
             </article>`).join("")}
         </div>
       </div>`;
@@ -470,13 +499,13 @@
 
     const names = {
       index: "IDX · INDEX",
-      dossier: "CH-02 · DOSSIER",
+      dossier: "CH-02 · INFO",
       guide: "CH-03 · 101",
       beat: "CH-04 · BEAT"
     };
     const titles = {
       index: "DSBG — Index",
-      dossier: "DSBG — Crew Dossier",
+      dossier: "DSBG — Crew Info",
       guide: "DSBG — Street Dance 101",
       beat: "DSBG — Find Your Beat"
     };
@@ -653,10 +682,10 @@
     const live = document.getElementById("trailer-live");
     const lines = [
       "CAMERAS ARE ROLLING.",
-      "6 NATIONS. 12 DANCERS.",
+      "GLOBAL DANCE BATTLE",
       "ONE CROWN.",
       "DANCE, RULE, SURVIVE.",
-      "SHUT UP AND DANCE.",
+      "SHUT UP AND DANCE!",
       "DSBG"
     ];
     setText(live, lines[index] || "");
@@ -686,7 +715,7 @@
   }
 
   function startTyping() {
-    const line = "SHUT UP AND DANCE.";
+    const line = "SHUT UP AND DANCE!";
     const el = document.getElementById("typed");
     const sub = document.getElementById("typed-sub");
     el.textContent = "";
@@ -792,51 +821,27 @@
     lastFocus = null;
   }
 
-  function openEditorial(id) {
+  function openZoom(id, view) {
     const dancer = dancerById[id];
     if (!dancer) return;
     const crew = DSBG.crews.find((item) => item.dancers.some((member) => member.id === id));
+    const editorial = view === "profile";
     lastFocus = document.activeElement;
     setAccent(crew.color);
     modalRoot.className = "is-open is-lightbox";
     modalRoot.innerHTML = `
       <div class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-name" style="${accentStyle(crew.color)}">
         <button type="button" class="x" data-close>CLOSE</button>
-        <div class="stack">
-          <img class="person hero-fit" src="${dancer.hero}" alt="${esc(dancer.name)} 스테이지 컷" draggable="false">
-          <img class="person edit-fit" src="${dancer.profile}" alt="${esc(dancer.name)} 화보" draggable="false" aria-hidden="true">
-        </div>
+        <button type="button" class="stack zoom-shot" data-zoom-back aria-label="${esc(dancer.name)} 이미지 닫기">
+          <img class="person zoom-fit${editorial ? " is-editorial" : ""}" src="${editorial ? dancer.profile : dancer.hero}" alt="${esc(dancer.name)} ${editorial ? "화보" : "히어로 컷"}" draggable="false">
+        </button>
         <div class="lb-ui">
           <p class="lb-name" id="lb-name" lang="en">${esc(dancer.name)}</p>
           <p class="lb-native">${esc(dancer.nativeName)} · ${esc(crew.name)}</p>
-          <div class="lb-toggle">
-            <button type="button" data-view="stage" aria-pressed="false">STAGE CUT</button>
-            <button type="button" data-view="profile" aria-pressed="true">PROFILE EDITORIAL</button>
-          </div>
         </div>
       </div>`;
     syncInert();
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        const box = modalRoot.querySelector(".lightbox");
-        if (!box || box.dataset.viewed) return;
-        setEditorialView("profile");
-      });
-    });
     modalRoot.querySelector("[data-close]")?.focus();
-  }
-
-  function setEditorialView(view) {
-    const box = modalRoot.querySelector(".lightbox");
-    if (!box) return;
-    const profile = view === "profile";
-    box.dataset.viewed = "1";
-    box.classList.toggle("is-profile", profile);
-    box.querySelector(".hero-fit")?.setAttribute("aria-hidden", profile ? "true" : "false");
-    box.querySelector(".edit-fit")?.setAttribute("aria-hidden", profile ? "false" : "true");
-    box.querySelectorAll("[data-view]").forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(btn.dataset.view === view));
-    });
   }
 
   function openJoin(id) {
@@ -848,7 +853,7 @@
       <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="join-title">
         <span class="handle" aria-hidden="true"></span>
         <button type="button" class="x" data-close>CLOSE</button>
-        <p class="rundown">04 // LOCKED BEAT</p>
+        <p class="rundown">04: LOCKED BEAT</p>
         <h2 id="join-title" lang="en">${esc(genre.name)}</h2>
         <p class="lede">${esc(genre.ko)} · ${esc(relationCopy(genre))}</p>
         ${genre.recommend.map((rec, index) => {
@@ -863,7 +868,7 @@
               <button type="button" class="copy-btn" data-copy="line-${index}" data-label="[ 문장 복사 ]">[ 문장 복사 ]</button>
             </article>`;
         }).join("")}
-        <p class="fine">크랙 채팅 첫 턴에 그대로 붙여넣는다.</p>
+        <p class="fine">크랙 유저 프로필과 첫 채팅에 붙여넣기!</p>
       </div>`;
     syncInert();
     modalRoot.querySelector("[data-close]")?.focus();
@@ -949,22 +954,17 @@
       go("dossier", { arg: id });
       return;
     }
-    const dancer = event.target.closest("[data-dancer]");
-    if (dancer) {
+    const zoom = event.target.closest("[data-zoom]");
+    if (zoom) {
       const selection = window.getSelection();
-      if (selection && !selection.isCollapsed && dancer.contains(selection.anchorNode)) return;
-      openEditorial(dancer.dataset.dancer);
+      if (selection && !selection.isCollapsed && zoom.contains(selection.anchorNode)) return;
+      openZoom(zoom.dataset.dancer, zoom.dataset.zoom);
     }
   });
 
   modalRoot.addEventListener("click", (event) => {
-    if (event.target.closest("[data-close]")) {
+    if (event.target.closest("[data-close], [data-zoom-back]")) {
       closeModal();
-      return;
-    }
-    const view = event.target.closest("[data-view]");
-    if (view) {
-      setEditorialView(view.dataset.view);
       return;
     }
     const copy = event.target.closest("[data-copy]");

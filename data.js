@@ -8,6 +8,7 @@ const DSBG = {
   crews: [
     {
       id: "taekana",
+      division: "street",
       name: "TAEKANA",
       team: "Team Korea",
       nation: "KR",
@@ -53,6 +54,7 @@ const DSBG = {
     },
     {
       id: "freakout",
+      division: "street",
       name: "FREAK OUT",
       team: "Team America",
       nation: "US",
@@ -98,6 +100,7 @@ const DSBG = {
     },
     {
       id: "calvados",
+      division: "choreo",
       name: "CALVADOS",
       team: "Team France",
       nation: "FR",
@@ -143,6 +146,7 @@ const DSBG = {
     },
     {
       id: "strikers",
+      division: "street",
       name: "STRIKERS",
       team: "Team China",
       nation: "CN",
@@ -188,6 +192,7 @@ const DSBG = {
     },
     {
       id: "mestique",
+      division: "street",
       name: "ME-STIQUE",
       team: "Team Japan",
       nation: "JP",
@@ -222,7 +227,7 @@ const DSBG = {
           genres: ["Hip-Hop", "Waacking"],
           style: "주니어 힙합 베이스 특유의 묵직한 그루브를 왁킹에 이식한 하이브리드 스타일.",
           career: [
-            "전일본 주니어 힙합 배틀 챔피언 출신",
+            "World Of Dance All Styles 2on2 Battle U-18 챔피언",
             "글로벌 왁킹 배틀 Best 8",
             "일본 대형 J-POP 아티스트 돔 투어 참여"
           ],
@@ -233,6 +238,7 @@ const DSBG = {
     },
     {
       id: "blacklabel",
+      division: "choreo",
       name: "BLACK LABEL",
       team: "Team Canada",
       nation: "CA",
@@ -285,25 +291,19 @@ const DSBG = {
       ko: "락킹",
       src: "./bgm/genre-selection/Locking.mp3",
       youtubeId: "aXanDL4gKFo",
-      lines: [
-        "손목과 팔꿈치를 락(Lock)으로 끊어, 비트의 강박을 눈에 보이게 만든다.",
-        "펑크 그루브 위에서 포인트, 업락, 스탑이 한 프레이즈로 이어진다."
-      ],
-      watch: "손이 멈추는 박과, 바로 다음 박에 다시 걸리는 타이밍을 본다.",
+      blurb: "70년대 펑크 비트에 맞춰 관절에 자물쇠(Lock)를 채우듯 동작을 딱딱 끊어내는 춤입니다! 유쾌하고 익살스러운 쇼맨십 뒤에 엄청난 리듬감과 칼 같은 강약 조절이 숨어있어요. 우습다고 얕보면 안 되는 장르.",
+      killing: "신나게 팔을 돌리다가 손가락으로 상대를 콕 찌르며 멈추는 0.1초의 비트 잡기",
       relation: "direct",
       recommend: [{ crewId: "taekana", note: "Locking 주력" }]
     },
     {
       id: "popping",
       name: "Popping",
-      ko: "팝핀",
+      ko: "팝핑",
       src: "./bgm/genre-selection/Popping.mp3",
       youtubeId: "fHeneea0qGk",
-      lines: [
-        "근육을 짧게 수축해 히트(hit)를 만들고, 그 잔상을 웨이브로 넘긴다.",
-        "아이솔레이션과 애니메이션은 관절을 하나씩 분리해 보여 주는 기술이다."
-      ],
-      watch: "온몸이 멈춘 것처럼 보일 때, 실제로 움직이는 부위가 어디인지 본다.",
+      blurb: "근육을 순간적으로 튕겨 몸에 전류가 흐른 듯한 착시(히트)를 만드는 장르. 로봇, 웨이브, 슬로우모션처럼 \"사람 몸이 맞나\" 싶은 기괴하고 정교한 컨트롤이 무기입니다.",
+      killing: "비트에 맞춰 근육이 움직이는 인간 신체의 최대 예술",
       relation: "direct",
       recommend: [{ crewId: "taekana", note: "Popping 주력" }]
     },
@@ -313,11 +313,8 @@ const DSBG = {
       ko: "힙합",
       src: "./bgm/genre-selection/Hip-hop.mp3",
       youtubeId: "V9y7O0dLUu8",
-      lines: [
-        "무릎과 가슴으로 바닥을 누르는 바운스가 이 장르의 기본 박이다.",
-        "그루브, 풋워크, 파워가 한 프레이즈 안에서 태도와 함께 섞인다."
-      ],
-      watch: "팔 모양보다 골반과 체중이 박에 떨어지는 위치를 본다.",
+      blurb: "정해진 틀 없이 비트와 태도로 찍어 누르는 스트릿 댄스의 심장. 무거운 바운스와 날것의 스텝 위에 댄서 본인의 성격과 스웨그가 가장 적나라하게 드러납니다. 다양한 장르를 혼합하기도 좋아요.",
+      killing: "화려한 기술보다 \"나 지금 이 비트 씹어 먹는 중\"이라는 여유로운 눈빛과 태도. Hip Hop is Lifestyle",
       relation: "direct",
       recommend: [{ crewId: "freakout", note: "Hip-Hop 주력" }]
     },
@@ -327,11 +324,8 @@ const DSBG = {
       ko: "브레이킹",
       src: "./bgm/genre-selection/Breaking.mp3",
       youtubeId: "708R-ntJT1Y",
-      lines: [
-        "탑락, 풋워크, 프리즈, 파워무브가 바닥 위에서 한 라운드를 이룬다.",
-        "회전수보다 착지와, 다음 동작으로 넘어가는 연결이 실력을 가른다."
-      ],
-      watch: "손이 바닥에 닿기 전과, 프리즈에서 풀리는 순간을 본다.",
+      blurb: "가볍게 기선제압을 하다가 중력을 무시하는 극한의 피지컬 장르. 아크로바틱한 회전과 아슬아슬하게 공중에서 멈추는 프리즈로 배틀장을 뒤집어 놓습니다. 신체 단련이 제일 중요한 장르이기도 합니다.",
+      killing: "미친 듯이 돌다가 음악의 마지막 비트에 맞춰 멈출 때 터지는 환호성",
       relation: "direct",
       recommend: [{ crewId: "strikers", note: "Breaking 주력" }]
     },
@@ -341,11 +335,8 @@ const DSBG = {
       ko: "왁킹",
       src: "./bgm/genre-selection/Waacking.mp3",
       youtubeId: "_E7SMkgHcsM",
-      lines: [
-        "팔을 채찍처럼 휘두르고, 끝에서 포즈로 음악을 자른다.",
-        "디스코 비트 위의 팔 라인, 롤, 포인트가 기본 어휘다."
-      ],
-      watch: "손끝이 그리는 원과, 손이 얼굴 옆에서 멈추는 각도를 본다.",
+      blurb: "빠른 디스코 비트 위로 양팔을 채찍처럼 휘두르며 무대를 찢어놓는 드라마틱한 장르. 눈이 못 따라갈 팔 속도와 모델 같은 포징, 압도적인 끼와 표정 연기가 핵심이다. 립싱크를 잘 하는 것도 도움이 됩니다.",
+      killing: "팔이 안 보일 정도로 몰아치다가 순식간에 노래의 애티튜드와 맞추어 포즈를 꽂아 넣는 순간",
       relation: "direct",
       recommend: [{ crewId: "mestique", note: "Waacking 주력" }]
     },
@@ -355,11 +346,8 @@ const DSBG = {
       ko: "보깅",
       src: "./bgm/genre-selection/Vogueing.mp3",
       youtubeId: "56FcecuBrAc",
-      lines: [
-        "런웨이 워크, 핸드 퍼포먼스, 덕워크, 스핀과 딥이 기본 구성이다.",
-        "패션 포즈를 연속된 동작으로 바꾸며, 카메라 앞의 각을 만든다."
-      ],
-      watch: "손 모양, 턱선, 어깨가 동시에 만드는 포즈의 실루엣을 본다.",
+      blurb: "패션 잡지 〈VOGUE〉 모델들의 포즈에서 탄생한 런웨이 기반의 춤. 도도한 워킹, 화려한 손동작, 그리고 온몸을 바닥으로 내던지는 '딥(Dip)'까지 완벽한 디바의 서사를 그리고 있습니다.",
+      killing: "우아하게 런웨이를 걷거나 머리카락을 넘기다가 사바닥으로 꽂히는 딥의 충격",
       relation: "near",
       recommend: [
         { crewId: "calvados", note: "런웨이·시어트리컬 코레오" },
@@ -369,14 +357,11 @@ const DSBG = {
     {
       id: "krumping",
       name: "Krumping",
-      ko: "크럼핑",
+      ko: "크럼프",
       src: "./bgm/genre-selection/Krumping.mp3",
       youtubeId: "KTrp9UAcLk0",
-      lines: [
-        "가슴을 강타하는 암스와 스톰프가 에너지를 바깥으로 터뜨린다.",
-        "동작은 거칠어 보여도, 히트의 끝점은 박자에 정확히 붙어야 한다."
-      ],
-      watch: "가슴과 팔이 같은 박에 맞는 지점, 그리고 그 직후의 정지를 본다.",
+      blurb: "억눌린 분노와 에너지를 스톰핑(발구르기)과 체스트 팝(가슴 튕기기) 등으로 폭발시키는 가장 공격적인 스트릿 댄스. 당장이라도 싸울 듯한 거친 기세로 상대의 기를 눌러버리는 배틀 특화 장르입니다.",
+      killing: "바닥이 울릴 정도로 강렬하게 움직이는 관절들에서 느껴지는 압도적인 타격감",
       relation: "direct",
       recommend: [{ crewId: "blacklabel", note: "Krump를 상업 코레오와 결합" }]
     },
@@ -386,11 +371,8 @@ const DSBG = {
       ko: "코레오그래피",
       src: "./bgm/genre-selection/Choreography.mp3",
       youtubeId: "EY25JsOzqpQ",
-      lines: [
-        "여러 장르의 어휘를 대형, 동선, 유니슨으로 엮는 안무 장르다.",
-        "8카운트의 하이라이트와, 시선이 모이는 포인트가 작품을 지탱한다."
-      ],
-      watch: "여럿이 같은 박에 맞는 구간과, 대형에서 혼자 남는 카운트를 본다.",
+      blurb: "특정 장르에 갇히지 않고 곡의 서사와 가사를 안무로 시각화하는 디렉팅의 영역. 솔로 배틀보다 '무대 전체를 어떻게 설계하고 시선을 뺏을 것인가'에 모든 승부를 걸고 있습니다. 아이돌 안무도 코레오그래피에 포함됩니다.",
+      killing: "음악의 하이라이트와 완벽하게 맞아떨어지는 동선 전환과 칼군무",
       relation: "direct",
       recommend: [
         { crewId: "calvados", note: "Choreography 주력" },
@@ -403,11 +385,8 @@ const DSBG = {
       ko: "컨템포러리",
       src: "./bgm/genre-selection/Contemporary.mp3",
       youtubeId: "G5SeUf2anO8",
-      lines: [
-        "호흡, 바닥, 관절의 구부러짐으로 장면의 무게를 옮기는 장르다.",
-        "스트릿과 만나면 라인이 낮아지고, 동작 사이의 공백이 길어진다."
-      ],
-      watch: "큰 동작보다 동작과 동작 사이, 숨이 바뀌는 지점을 본다.",
+      blurb: "바닥을 기고 공중을 가로지르며 감정의 바닥까지 끌어올리는 현대무용 기반 장르. 스트릿의 날것과 만나면 우아함 대신 서늘하고 기괴한 예술적 압도감이 완성됩니다.",
+      killing: "몸을 리본처럼 풀듯이 움직이다가 숨을 죽이며 만들어내는 숨 막히는 정적",
       relation: "direct",
       recommend: [
         { crewId: "mestique", note: "Contemporary 주력" },
