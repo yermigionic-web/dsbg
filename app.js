@@ -268,7 +268,7 @@
         </div>`;
     }
     const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1`;
-    return `<iframe src="${src}" title="${esc(genre.name)} 가이드 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`;
+    return `<iframe src="${src}" title="${esc(genre.name)} 가이드 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>`;
   }
 
   function guideDetailHTML(genre) {
@@ -302,7 +302,7 @@
         <header class="page-head">
           <p class="rundown">03 // STREET DANCE 101</p>
           <h2 lang="en">STREET DANCE 101</h2>
-          <p class="lede">스트릿 댄스가 처음인 사람을 위한 9개 장르 화면. 영상은 이어서 연결된다.</p>
+          <p class="lede">스트릿 댄스가 처음인 사람을 위한 9개 장르 화면. 장르를 고르면 가이드 영상이 열린다.</p>
         </header>
         <div class="guide-layout">
           <div class="genre-nav" id="genre-nav" role="tablist" aria-label="장르">

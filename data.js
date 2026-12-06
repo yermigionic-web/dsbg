@@ -284,7 +284,7 @@ const DSBG = {
       name: "Locking",
       ko: "락킹",
       src: "./bgm/genre-selection/Locking.mp3",
-      youtubeId: "PLACEHOLDER_ID",
+      youtubeId: "aXanDL4gKFo",
       lines: [
         "손목과 팔꿈치를 락(Lock)으로 끊어, 비트의 강박을 눈에 보이게 만든다.",
         "펑크 그루브 위에서 포인트, 업락, 스탑이 한 프레이즈로 이어진다."
@@ -298,7 +298,7 @@ const DSBG = {
       name: "Popping",
       ko: "팝핀",
       src: "./bgm/genre-selection/Popping.mp3",
-      youtubeId: "PLACEHOLDER_ID",
+      youtubeId: "fHeneea0qGk",
       lines: [
         "근육을 짧게 수축해 히트(hit)를 만들고, 그 잔상을 웨이브로 넘긴다.",
         "아이솔레이션과 애니메이션은 관절을 하나씩 분리해 보여 주는 기술이다."
@@ -312,7 +312,7 @@ const DSBG = {
       name: "Hip-Hop",
       ko: "힙합",
       src: "./bgm/genre-selection/Hip-hop.mp3",
-      youtubeId: "PLACEHOLDER_ID",
+      youtubeId: "V9y7O0dLUu8",
       lines: [
         "무릎과 가슴으로 바닥을 누르는 바운스가 이 장르의 기본 박이다.",
         "그루브, 풋워크, 파워가 한 프레이즈 안에서 태도와 함께 섞인다."
@@ -326,7 +326,7 @@ const DSBG = {
       name: "Breaking",
       ko: "브레이킹",
       src: "./bgm/genre-selection/Breaking.mp3",
-      youtubeId: "PLACEHOLDER_ID",
+      youtubeId: "708R-ntJT1Y",
       lines: [
         "탑락, 풋워크, 프리즈, 파워무브가 바닥 위에서 한 라운드를 이룬다.",
         "회전수보다 착지와, 다음 동작으로 넘어가는 연결이 실력을 가른다."
@@ -340,7 +340,7 @@ const DSBG = {
       name: "Waacking",
       ko: "왁킹",
       src: "./bgm/genre-selection/Waacking.mp3",
-      youtubeId: "PLACEHOLDER_ID",
+      youtubeId: "_E7SMkgHcsM",
       lines: [
         "팔을 채찍처럼 휘두르고, 끝에서 포즈로 음악을 자른다.",
         "디스코 비트 위의 팔 라인, 롤, 포인트가 기본 어휘다."
@@ -354,7 +354,7 @@ const DSBG = {
       name: "Voguing",
       ko: "보깅",
       src: "./bgm/genre-selection/Vogueing.mp3",
-      youtubeId: "PLACEHOLDER_ID",
+      youtubeId: "56FcecuBrAc",
       lines: [
         "런웨이 워크, 핸드 퍼포먼스, 덕워크, 스핀과 딥이 기본 구성이다.",
         "패션 포즈를 연속된 동작으로 바꾸며, 카메라 앞의 각을 만든다."
@@ -371,7 +371,7 @@ const DSBG = {
       name: "Krumping",
       ko: "크럼핑",
       src: "./bgm/genre-selection/Krumping.mp3",
-      youtubeId: "PLACEHOLDER_ID",
+      youtubeId: "KTrp9UAcLk0",
       lines: [
         "가슴을 강타하는 암스와 스톰프가 에너지를 바깥으로 터뜨린다.",
         "동작은 거칠어 보여도, 히트의 끝점은 박자에 정확히 붙어야 한다."
@@ -385,7 +385,7 @@ const DSBG = {
       name: "Choreography",
       ko: "코레오그래피",
       src: "./bgm/genre-selection/Choreography.mp3",
-      youtubeId: "PLACEHOLDER_ID",
+      youtubeId: "EY25JsOzqpQ",
       lines: [
         "여러 장르의 어휘를 대형, 동선, 유니슨으로 엮는 안무 장르다.",
         "8카운트의 하이라이트와, 시선이 모이는 포인트가 작품을 지탱한다."
@@ -402,7 +402,7 @@ const DSBG = {
       name: "Contemporary",
       ko: "컨템포러리",
       src: "./bgm/genre-selection/Contemporary.mp3",
-      youtubeId: "PLACEHOLDER_ID",
+      youtubeId: "G5SeUf2anO8",
       lines: [
         "호흡, 바닥, 관절의 구부러짐으로 장면의 무게를 옮기는 장르다.",
         "스트릿과 만나면 라인이 낮아지고, 동작 사이의 공백이 길어진다."
