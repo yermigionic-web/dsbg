@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070709">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="DSBG — Dance Summit Battleground. 6 NATIONS. 12 DANCERS. ONE CROWN. 글로벌 여성 스트릿 댄스 서바이벌.">
+  <meta property="og:title" content="DSBG — Dance Summit Battleground">
+  <meta property="og:description" content="6 NATIONS. 12 DANCERS. ONE CROWN.">
+  <meta property="og:image" content="./assets/logo/DSBG_main_logo.png">
+  <title>DSBG — Dance Summit Battleground</title>
+  <link rel="icon" href="./assets/logo/DSBG_main_logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preload" as="image" href="./assets/logo/DSBG_main_logo.png">
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <div id="trailer" class="trailer" role="dialog" aria-modal="true" aria-label="오프닝 트레일러" data-step="1">
+    <div class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="flash" id="flash" aria-hidden="true"></div>
+    <div class="static" aria-hidden="true"></div>
+    <div class="rec" aria-hidden="true"><i></i>REC</div>
+    <button type="button" class="skip metal" id="skip-trailer">SKIP &gt;&gt;</button>
+    <p class="sr-only" id="trailer-live" aria-live="polite"></p>
+
+    <article class="cut is-on" data-cut="1">
+      <div class="lower">
+        <p class="kicker">LIVE FEED</p>
+        <p class="cut-title" lang="en">CAMERAS ARE ROLLING.</p>
+        <p class="cut-sub">통역기도, 자비도 없다.</p>
+      </div>
+    </article>
+
+    <article class="cut" data-cut="2" aria-hidden="true">
+      <div class="roller" aria-hidden="true">
+        <div class="roller-track">
+          <span>KR</span><span>US</span><span>FR</span><span>CN</span><span>JP</span><span>CA</span>
+          <span>KR</span><span>US</span><span>FR</span><span>CN</span><span>JP</span><span>CA</span>
+        </div>
+      </div>
+      <div class="lower">
+        <p class="kicker">GLOBAL CAST</p>
+        <p class="cut-title" lang="en">6 NATIONS. 12 DANCERS.</p>
+        <p class="cut-sub">각국 최정상 댄서들의 합숙 서바이벌</p>
+        <p class="codes" lang="en">KR · US · FR · CN · JP · CA</p>
+      </div>
+    </article>
+
+    <article class="cut" data-cut="3" aria-hidden="true">
+      <div class="logo-burst">
+        <img id="burst-logo" alt="" draggable="false">
+      </div>
+      <div class="lower">
+        <p class="kicker">CREW DROP</p>
+        <p class="cut-title" lang="en">ONE CROWN.</p>
+        <p class="cut-sub">살아남는 팀은 단 하나.</p>
+      </div>
+    </article>
+
+    <article class="cut" data-cut="4" aria-hidden="true">
+      <div class="lower">
+        <p class="kicker">DIRECTIVE</p>
+        <p class="cut-title" lang="en">DANCE, RULE, SURVIVE.</p>
+        <p class="cut-sub">어차피 목표는 우승뿐이다.</p>
+      </div>
+    </article>
+
+    <article class="cut" data-cut="5" aria-hidden="true">
+      <div class="lower">
+        <p class="kicker">FINAL CALL</p>
+        <p class="cut-title type-line" lang="en"><span id="typed"></span><i class="caret" aria-hidden="true"></i></p>
+        <p class="cut-sub" id="typed-sub">마지막 댄서는 당신입니다.</p>
+      </div>
+    </article>
+
+    <article class="cut" data-cut="6" aria-hidden="true">
+      <div class="lower">
+        <p class="kicker">TRANSMISSION</p>
+        <img class="mark-impact" src="./assets/logo/DSBG_main_logo.png" alt="DSBG Dance Summit Battleground" width="1610" height="596" draggable="false">
+        <button type="button" class="metal btn-display" id="enter-btn" disabled>[ ENTER BATTLEGROUND ]</button>
+      </div>
+    </article>
+
+    <div class="trailer-progress" aria-hidden="true" id="trailer-progress">
+      <i class="is-on is-now"></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+
+  <div id="app" class="site" inert>
+    <header class="topbar">
+      <h1 class="sr-only">DSBG Dance Summit Battleground</h1>
+      <button type="button" class="brand" data-page="index" aria-label="인덱스로">
+        <img src="./assets/logo/DSBG_main_logo.png" alt="" width="1610" height="596" draggable="false">
+      </button>
+      <div class="top-readout">
+        <span class="rec-mini" aria-hidden="true"></span>
+        <span id="channel">IDX · INDEX</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <time id="clock">KST --:--:--</time>
+      </div>
+      <p id="page-heading" class="sr-only" aria-live="polite"></p>
+    </header>
+
+    <main class="pager" id="pager">
+      <div class="track" id="track">
+        <section class="page" id="page-index" data-screen="index" aria-label="인덱스"></section>
+        <section class="page" id="page-dossier" data-screen="dossier" aria-label="크루 도시어"></section>
+        <section class="page" id="page-guide" data-screen="guide" aria-label="스트릿 댄스 101"></section>
+        <section class="page" id="page-beat" data-screen="beat" aria-label="비트 선택"></section>
+      </div>
+    </main>
+
+    <nav class="deck" aria-label="메인 내비게이션">
+      <button type="button" data-page="index" aria-current="page">
+        <span class="deck-no">IDX</span>
+        <span class="deck-label">INDEX</span>
+        <span class="deck-ko">인덱스</span>
+      </button>
+      <button type="button" data-page="dossier">
+        <span class="deck-no">02</span>
+        <span class="deck-label">CREW</span>
+        <span class="deck-ko">도시어</span>
+      </button>
+      <button type="button" data-page="guide">
+        <span class="deck-no">03</span>
+        <span class="deck-label">101</span>
+        <span class="deck-ko">장르</span>
+      </button>
+      <button type="button" data-page="beat" id="deck-beat">
+        <span class="deck-no">04</span>
+        <span class="deck-label">BEAT</span>
+        <span class="deck-ko">비트</span>
+      </button>
+      <button type="button" data-replay id="replay-trailer">
+        <span class="deck-no">01</span>
+        <span class="deck-label">TRAILER</span>
+        <span class="deck-ko">다시보기</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <noscript><p class="noscript">채널 이동에는 스크립트가 필요합니다.</p></noscript>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
